@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Risky Ananta Pradana — Computer Science</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Typography: Plus Jakarta Sans + Space Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#090B0E] text-white antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. FLOATING GLASS NAVBAR & MASCOT
+       ===================================================================== -->
+  <header class="fixed top-5 left-0 right-0 z-50 flex justify-center px-3 sm:px-4">
+    <nav id="floatingNav" class="relative flex items-center gap-0.5 sm:gap-1.5 px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-full bg-black/45 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-300">
+      
+      <!-- Mascot Sitting on Active Pill -->
+      <div id="navMascot" class="pointer-events-none absolute -top-6 sm:-top-7 transition-all duration-300 ease-out" style="left: 24px;">
+        <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 22C10 13.5 14 8 20 8C26 8 30 13.5 30 22C30 26.5 26.5 29 20 29C13.5 29 10 26.5 10 22Z" fill="white"/>
+          <circle cx="17" cy="18.5" r="2" fill="#090B0E"/>
+          <circle cx="23.5" cy="18.5" r="2" fill="#090B0E"/>
+          <ellipse cx="15" cy="30.5" rx="3.2" ry="2.2" fill="white"/>
+          <ellipse cx="25" cy="30.5" rx="3.2" ry="2.2" fill="white"/>
+        </svg>
+      </div>
+
+      <a href="#home" data-section="home" class="nav-link active px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-[#1D63ED] text-white shadow-md">
+        Home
+      </a>
+      <a href="#about" data-section="about" class="nav-link px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-white/90 hover:text-white transition-all duration-300">
+        About
+      </a>
+      <a href="#portfolio" data-section="portfolio" class="nav-link px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-white/90 hover:text-white transition-all duration-300">
+        Portfolio
+      </a>
+      <a href="#contact" data-section="contact" class="nav-link px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-white/90 hover:text-white transition-all duration-300">
+        Contact
+      </a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION (FULL-BLEED PANORAMA MOUNTAIN)
+       ===================================================================== -->
+  <section id="home" class="relative h-[112vh] w-full bg-[#090B0E]">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+      
+      <!-- Layer 1: Full-Bleed Mountain Panorama -->
+      <div id="heroBgLayer"
+           class="absolute inset-0 w-full h-full bg-cover bg-center scale-105 transition-transform duration-75"
+           style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85');">
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-transparent to-[#090B0E]/90"></div>
+      </div>
+
+      <!-- Layer 2: Giant Hero Typography -->
+      <div id="heroTextLayer" class="relative z-10 text-center px-4 max-w-6xl mx-auto select-none">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="font-mono text-[11px] sm:text-xs tracking-wider uppercase text-slate-200">
+            Risky Ananta Pradana • Computer Science Student • UINSU
+          </span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[6.2rem] font-extrabold tracking-tight text-white uppercase leading-[0.98] drop-shadow-[0_14px_35px_rgba(0,0,0,0.65)]">
+          WELCOME TO MY<br/>PORTOFOLIO
+        </h1>
+
+        <p class="mt-4 text-xs sm:text-sm md:text-base text-slate-200/90 max-w-xl mx-auto font-medium drop-shadow">
+          Fullstack Web Engineering • Data Science & AI • Academic Publications
+        </p>
+      </div>
+
+      <!-- Layer 3: Foreground Mountain Ridge -->
+      <svg id="heroForegroundLayer" class="absolute bottom-0 left-0 w-full h-[26vh] sm:h-[32vh] z-20 pointer-events-none" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#090B0E" d="M0,190 L220,125 L460,215 L740,115 L1020,205 L1260,120 L1440,175 L1440,320 L0,320 Z"/>
+      </svg>
+
+      <!-- Scroll Cue -->
+      <a href="#about" class="absolute bottom-5 z-30 flex flex-col items-center gap-1.5 text-white/75 hover:text-white transition">
+        <span class="font-mono text-[10px] tracking-[0.25em] uppercase">Scroll</span>
+        <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. RUNNING MARQUEE TICKER
+       ===================================================================== -->
+  <div class="relative z-30 bg-[#090B0E] border-y border-white/10 py-3.5 overflow-hidden select-none">
+    <div class="marquee-track flex items-center gap-8 whitespace-nowrap font-mono text-xs sm:text-sm tracking-wider uppercase text-slate-300">
+      <span>RISKY ANANTA PRADANA</span>
+      <span class="text-blue-500">✦</span>
+      <span>MAHASISWA ILMU KOMPUTER • UINSU</span>
+      <span class="text-blue-500">✦</span>
+      <span>FULLSTACK WEB DEVELOPMENT & CYBERSECURITY</span>
+      <span class="text-blue-500">✦</span>
+      <span>DATA SCIENCE & ARTIFICIAL INTELLIGENCE</span>
+      <span class="text-blue-500">✦</span>
+      <span>GOOGLE SCHOLAR</span>
+      <span class="text-blue-500">✦</span>
+      <span>MANDAILING NATAL • MEDAN, SUMATERA UTARA</span>
+      <span class="text-blue-500">✦</span>
+      <span>RISKY ANANTA PRADANA</span>
+      <span class="text-blue-500">✦</span>
+      <span>MAHASISWA ILMU KOMPUTER • UINSU</span>
+      <span class="text-blue-500">✦</span>
+      <span>FULLSTACK WEB DEVELOPMENT & CYBERSECURITY</span>
+      <span class="text-blue-500">✦</span>
+      <span>DATA SCIENCE & ARTIFICIAL INTELLIGENCE</span>
+      <span class="text-blue-500">✦</span>
+      <span>GOOGLE SCHOLAR</span>
+      <span class="text-blue-500">✦</span>
+      <span>MANDAILING NATAL • MEDAN, SUMATERA UTARA</span>
+      <span class="text-blue-500">✦</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. ABOUT ME SECTION (DARK TOPOGRAPHY)
+       ===================================================================== -->
+  <section id="about" class="relative py-16 sm:py-24 bg-[#090B0E] topo-dark overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="text-center mb-12 sm:mb-16 reveal-up">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-blue-400">01 / Profile</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">
+          About Me
+        </h2>
+      </div>
+
+      <!-- 3-Column Intro Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center mb-20">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-4 text-center lg:text-left space-y-4 reveal-up">
+          <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.12] tracking-tight">
+            <span class="text-[#2563EB] block">Hi, I'm</span>
+            <span class="text-white">Risky Ananta<br/>Pradana</span>
+          </h3>
+          <p class="font-mono text-xs sm:text-sm text-slate-400">
+            Ilmu Komputer • UIN Sumatera Utara
+          </p>
+          <div class="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <a href="assets/Dokumen dari Risky Ananta Pradana.pdf" target="_blank"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1D63ED] hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-blue-600/30 transition-all duration-300 hover:-translate-y-0.5">
+              <i data-lucide="file-text" class="w-4 h-4"></i> View CV
+            </a>
+            <a href="https://scholar.google.com/citations?user=V8lvQUUAAAAJ&hl=id" target="_blank"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs sm:text-sm transition-all duration-300 hover:-translate-y-0.5">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-400"></i> Google Scholar
+            </a>
+          </div>
+        </div>
+
+       <!-- Center Column: Portrait dengan Orbit Running Logo Tech & Creative -->
+        <div class="lg:col-span-4 flex justify-center items-center py-6 reveal-up">
+          <div class="orbit-wrapper relative w-[310px] h-[420px] sm:w-[340px] sm:h-[450px] flex items-center justify-center">
+            
+            <!-- Garis Lintasan Orbit Tipis -->
+            <div class="pointer-events-none absolute inset-1 rounded-full border border-dashed border-blue-500/25"></div>
+            <div class="pointer-events-none absolute inset-6 rounded-full border border-white/10"></div>
+
+            <!-- Bingkai Foto Utama -->
+            <div id="spotlightPortrait" class="relative z-10 w-60 sm:w-64 h-[340px] sm:h-[370px] flex items-end justify-center cursor-pointer select-none overflow-hidden rounded-3xl border border-white/15 bg-slate-900/60 shadow-[0_20px_50px_rgba(29,99,237,0.22)]">
+              <img 
+                src="assets/images/foto-profil.jpeg" 
+                onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80'"
+                alt="Risky Ananta Pradana" 
+                class="w-full h-full object-cover object-center pointer-events-none"
+              />
+              <div id="alterEgoMask" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-200">
+                <img 
+                  src="assets/images/foto-alter-ego.png" 
+                  onerror="this.src='https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=700&q=80'"
+                  alt="Alter Ego Mode" 
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#090B0E] to-transparent pointer-events-none"></div>
+            </div>
+
+            <!-- Lintasan Putar 8 Logo (Pemrograman & Desain/Editing) -->
+            <div class="orbit-ring pointer-events-none absolute inset-0 z-20">
+              
+              <!-- 1. JavaScript (JS) -->
+              <div class="orbit-item" style="--angle: 0deg;" title="JavaScript">
+                <div class="orbit-badge bg-[#F7DF1E] text-slate-950 font-black text-xs">JS</div>
+              </div>
+
+              <!-- 2. HTML5 -->
+              <div class="orbit-item" style="--angle: 45deg;" title="HTML5">
+                <div class="orbit-badge bg-[#E34F26] text-white font-extrabold text-[10px]">HTML</div>
+              </div>
+
+              <!-- 3. CSS3 / Tailwind -->
+              <div class="orbit-item" style="--angle: 90deg;" title="CSS3">
+                <div class="orbit-badge bg-[#1572B6] text-white font-extrabold text-[10px]">CSS</div>
+              </div>
+
+              <!-- 4. Python -->
+              <div class="orbit-item" style="--angle: 135deg;" title="Python">
+                <div class="orbit-badge bg-gradient-to-br from-[#3776AB] to-[#FFD43B] text-white font-black text-xs">PY</div>
+              </div>
+
+              <!-- 5. PHP / MySQL -->
+              <div class="orbit-item" style="--angle: 180deg;" title="PHP & Database">
+                <div class="orbit-badge bg-[#777BB4] text-white font-extrabold text-[10px]">PHP</div>
+              </div>
+
+              <!-- 6. CorelDRAW -->
+              <div class="orbit-item" style="--angle: 225deg;" title="CorelDRAW">
+                <div class="orbit-badge bg-[#69B42D] text-white" aria-label="CorelDRAW">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 2C7.5 6.5 6 10.5 6 13.5C6 16.8 8.7 19.5 12 19.5C15.3 19.5 18 16.8 18 13.5C18 10.5 16.5 6.5 12 2ZM12 17.5C9.8 17.5 8 15.7 8 13.5C8 11.6 9.1 9 12 5.6C14.9 9 16 11.6 16 13.5C16 15.7 14.2 17.5 12 17.5ZM10.5 21H13.5L12.7 23H11.3L10.5 21Z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 7. Adobe Photoshop (Ps) -->
+              <div class="orbit-item" style="--angle: 270deg;" title="Adobe Photoshop">
+                <div class="orbit-badge bg-[#001E36] border-2 border-[#31A8FF] text-[#31A8FF] font-extrabold text-xs">Ps</div>
+              </div>
+
+              <!-- 8. CapCut -->
+              <div class="orbit-item" style="--angle: 315deg;" title="CapCut">
+                <div class="orbit-badge bg-slate-950 border border-white/40 text-white" aria-label="CapCut">
+                  <svg class="w-4 h-4 stroke-current" fill="none" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7l16 10M20 7L4 17M4 7v3m16-3v3M4 17v-3m16 3v-3"/>
+                  </svg>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Bio -->
+        <div class="lg:col-span-4 space-y-5 reveal-up">
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed text-justify">
+            Saya merupakan mahasiswa Ilmu Komputer yang memiliki ketertarikan di bidang teknologi informasi dan pengembangan perangkat lunak. Saya memiliki minat dalam pemrograman, pengolahan data, serta rancang bangun aplikasi web. Saya aktif menulis publikasi ilmiah di Google Scholar serta mengembangkan kemampuan kepemimpinan melalui organisasi dan proyek.
+          </p>
+          <div class="text-center lg:text-left">
+            <a href="#portfolio"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-[#1D63ED] border border-white/15 hover:border-blue-500 text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5">
+              <i data-lucide="folder-kanban" class="w-4 h-4"></i> Jelajahi Karya & Artikel Jurnal Ilmiah Saya
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Scrollable Experience Timeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-20 items-start">
+        
+        <!-- Left Column: PENDIDIKAN -->
+        <div class="lg:col-span-5 reveal-up">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-6 flex items-center gap-2.5">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-blue-500"></i> Pendidikan
+          </h3>
+          
+          <div class="relative pl-9 space-y-7 before:content-[''] before:absolute before:left-[13px] before:top-2 before:bottom-2 before:w-[2px] before:bg-white/15">
+            
+            <div class="relative">
+              <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-[#1D63ED] text-white font-bold text-xs flex items-center justify-center shadow">1</span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-bold text-white text-base">Universitas Islam Negeri Sumatera Utara (UINSU)</h4>
+                <span class="font-mono text-xs text-blue-400">2023 – 2027</span>
+              </div>
+              <p class="text-sm text-slate-300 font-medium mt-0.5">Program Studi Ilmu Komputer</p>
+              <p class="text-xs text-slate-400 mt-1">Fakultas Sains dan Teknologi • Medan</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">2</span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-bold text-white text-base">SMA N 1 Siabu</h4>
+                <span class="font-mono text-xs text-slate-400">2020 – 2023</span>
+              </div>
+              <p class="text-sm text-slate-300 font-medium mt-0.5">Jurusan IPA</p>
+              <p class="text-xs text-slate-400 mt-1">Sekolah Menengah Atas</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">3</span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-bold text-white text-base">MTsN 4 Mandailing Natal</h4>
+                <span class="font-mono text-xs text-slate-400">2017 – 2020</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Madrasah Tsanawiyah Negeri</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">4</span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-bold text-white text-base">SD N 020 Bonan Dolok</h4>
+                <span class="font-mono text-xs text-slate-400">2011 – 2017</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Sekolah Dasar</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: EXPERIENCE (Tinggi Tetap & Bisa Di-Scroll seperti Video Referensi) -->
+        <div class="lg:col-span-7 reveal-up">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+              <i data-lucide="briefcase" class="w-6 h-6 text-blue-500"></i> Experience
+            </h3>
+            <span class="font-mono text-[11px] text-slate-400 flex items-center gap-1 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+              <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-blue-400"></i> Scroll untuk melihat semua
+            </span>
+          </div>
+
+          <!-- Scrollable Container dengan Fade Gradient Bawah -->
+          <div class="relative">
+            <div id="experienceScrollList" class="max-h-[420px] overflow-y-auto pr-3 custom-dark-scroll relative pl-9 space-y-6 pb-8 before:content-[''] before:absolute before:left-[13px] before:top-2 before:bottom-2 before:w-[2px] before:bg-white/15">
+              
+              <!-- 1 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-[#1D63ED] text-white font-bold text-xs flex items-center justify-center shadow">1</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Fullstack Web Development (DSF 51.0 — Dibimbing.id)</h4>
+                  <span class="font-mono text-xs text-blue-400">Mei 2026 • Training</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Berpartisipasi aktif dalam Digital Skill Fair 51.0 bidang Fullstack Web Development (Front-End & Back-End) untuk perancangan antarmuka web modern dan logika server.
+                </p>
+              </div>
+
+              <!-- 2 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">2</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Peserta Web Design Competition 2026 (TechSoft)</h4>
+                  <span class="font-mono text-xs text-purple-400">Apr 2026 • Competition</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Berpartisipasi dalam kompetisi desain dan pengembangan antarmuka web tingkat nasional yang diselenggarakan oleh HIMA-RPL Politeknik Negeri Indramayu.
+                </p>
+              </div>
+
+              <!-- 3 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">3</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Penulis Artikel Jurnal & Peneliti (Google Scholar)</h4>
+                  <span class="font-mono text-xs text-blue-400">2025 – 2026 </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Mempublikasikan 4 artikel jurnal ilmiah terindeks Google Scholar di bidang rancang bangun sistem informasi (Waterfall & Incremental), digitalisasi UMKM, dan simulasi antrean Python.
+                </p>
+              </div>
+
+              <!-- 4 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">4</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Web Developer & Pemrograman Web (Dicoding Academy)</h4>
+                  <span class="font-mono text-xs text-emerald-400">Mar 2026 • Certified</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Menyelesaikan kompetensi kelulusan Belajar Dasar Pemrograman Web serta merancang bangun website komersial CV. WD Advertising Medan dan Sistem Informasi Keuangan Kas Masjid.
+                </p>
+              </div>
+
+              <!-- 5 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">5</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Data Science & Artificial Intelligence (Cisco & Dicoding)</h4>
+                  <span class="font-mono text-xs text-cyan-400">2025 – 2026 • Certified</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Menyelesaikan sertifikasi kompetensi Introduction to Data Science melalui Cisco Networking Academy (GSP Academy) dan kelas Belajar Dasar AI di Dicoding Indonesia.
+                </p>
+              </div>
+
+              <!-- 6 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">6</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Cybersecurity Fundamentals (Cisco Networking Academy)</h4>
+                  <span class="font-mono text-xs text-cyan-400">Feb 2026 • Certified</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Menyelesaikan pelatihan dan sertifikasi Introduction to Cybersecurity dari Cisco Networking Academy mencakup keamanan jaringan, proteksi data, dan mitigasi ancaman siber.
+                </p>
+              </div>
+
+              <!-- 7 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">7</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Financial Literacy & Pengolahan Data Keuangan (Dicoding)</h4>
+                  <span class="font-mono text-xs text-emerald-400">Mar 2026 • Certified</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Menyelesaikan sertifikasi Introduction to Financial Literacy dari Dicoding Indonesia sebagai penunjang perancangan sistem informasi pencatatan keuangan.
+                </p>
+              </div>
+
+              <!-- 8 -->
+              <div class="relative">
+                <span class="absolute -left-9 top-0.5 w-7 h-7 rounded-full bg-white/15 border border-white/25 text-white font-bold text-xs flex items-center justify-center">8</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-bold text-white text-base">Ketua OSIS & Dewan Kehormatan PA Pramuka</h4>
+                  <span class="font-mono text-xs text-slate-400">2022 – 2023 • Organisasi</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                  Memimpin kepengurusan OSIS SMA N 1 Siabu (2022/2023) serta menjabat sebagai Dewan Kehormatan PA Pramuka (2022/2023) dalam mengelola program kerja dan kedisiplinan siswa.
+                </p>
+              </div>
+
+            </div>
+            <!-- Bottom Fade Overlay -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#090B0E] to-transparent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Glassmorphism Interactive Folders -->
+      <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-6 reveal-up">
+        
+        <!-- Folder 1: Web Projects -->
+        <div onclick="jumpToCategory('projects')" class="glass-folder w-full group cursor-pointer relative h-48 flex items-end justify-center">
+          <div class="absolute inset-x-2 bottom-0 h-40 rounded-3xl bg-white/[0.06] border border-white/15">
+            <div class="w-24 h-6 rounded-t-2xl bg-white/[0.06] border-t border-x border-white/15 -mt-4 ml-4"></div>
+          </div>
+          <img src="assets/images/Website/distan/web-distan.png" alt="Web 1" class="folder-card-item card-left w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/Website/masjid/1.png" alt="Web 2" class="folder-card-item card-center w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/Website/wd-advertising/web-wd.png" alt="Web 3" class="folder-card-item card-right w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <div class="folder-glass-front relative z-10 w-full h-36 rounded-3xl bg-gradient-to-b from-white/[0.14] to-white/[0.05] backdrop-blur-md border border-white/25 p-5 flex items-end justify-between shadow-xl">
+            <div>
+              <span class="block text-3xl font-extrabold text-white leading-none">5</span>
+              <span class="text-sm text-slate-300 font-medium mt-1 block">Web Projects</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/70 group-hover:text-white transition"></i>
+          </div>
+        </div>
+
+        <!-- Folder 2: Scholar & Jurnal -->
+        <div onclick="jumpToCategory('scholar')" class="glass-folder w-full group cursor-pointer relative h-48 flex items-end justify-center">
+          <div class="absolute inset-x-2 bottom-0 h-40 rounded-3xl bg-blue-500/[0.12] border border-blue-400/25">
+            <div class="w-24 h-6 rounded-t-2xl bg-blue-500/[0.12] border-t border-x border-blue-400/25 -mt-4 ml-4"></div>
+          </div>
+          <img src="assets/images/jurnal/1.png" alt="Jurnal 1" class="folder-card-item card-left w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/jurnal/2.png" alt="Jurnal 2" class="folder-card-item card-center w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/jurnal/3.png" alt="Jurnal 3" class="folder-card-item card-right w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <div class="folder-glass-front relative z-10 w-full h-36 rounded-3xl bg-gradient-to-b from-blue-500/[0.22] to-blue-600/[0.08] backdrop-blur-md border border-blue-400/35 p-5 flex items-end justify-between shadow-xl">
+            <div>
+              <span class="block text-3xl font-extrabold text-white leading-none">4</span>
+              <span class="text-sm text-blue-200 font-medium mt-1 block">Scholar & Jurnal</span>
+            </div>
+            <i data-lucide="book-open-check" class="w-5 h-5 text-blue-300 group-hover:text-white transition"></i>
+          </div>
+        </div>
+
+        <!-- Folder 3: Certificates (7 Sertifikat Asli) -->
+        <div onclick="jumpToCategory('certificates')" class="glass-folder w-full group cursor-pointer relative h-48 flex items-end justify-center">
+          <div class="absolute inset-x-2 bottom-0 h-40 rounded-3xl bg-white/[0.06] border border-white/15">
+            <div class="w-24 h-6 rounded-t-2xl bg-white/[0.06] border-t border-x border-white/15 -mt-4 ml-4"></div>
+          </div>
+          <img src="assets/images/sertifikat/5.jpeg" onerror="this.src='https://images.unsplash.com/photo-1589330694653-ded6df03f754?auto=format&fit=crop&w=500&q=80'" alt="Cert 1" class="folder-card-item card-left w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/sertifikat/4.jpg" onerror="this.src='https://images.unsplash.com/photo-1523289333742-be1143f6b766?auto=format&fit=crop&w=500&q=80'" alt="Cert 2" class="folder-card-item card-center w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/sertifikat/3.jpeg" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80'" alt="Cert 3" class="folder-card-item card-right w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <div class="folder-glass-front relative z-10 w-full h-36 rounded-3xl bg-gradient-to-b from-white/[0.14] to-white/[0.05] backdrop-blur-md border border-white/25 p-5 flex items-end justify-between shadow-xl">
+            <div>
+              <span class="block text-3xl font-extrabold text-white leading-none">7</span>
+              <span class="text-sm text-slate-300 font-medium mt-1 block">Certificates</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/70 group-hover:text-white transition"></i>
+          </div>
+        </div>
+
+        <!-- Folder 4: Awards & Prestasi -->
+        <div onclick="jumpToCategory('awards')" class="glass-folder w-full group cursor-pointer relative h-48 flex items-end justify-center">
+          <div class="absolute inset-x-2 bottom-0 h-40 rounded-3xl bg-white/[0.06] border border-white/15">
+            <div class="w-24 h-6 rounded-t-2xl bg-white/[0.06] border-t border-x border-white/15 -mt-4 ml-4"></div>
+          </div>
+          <img src="assets/images/piagam/1" onerror="this.src='https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=500&q=80'" alt="Award 1" class="folder-card-item card-left w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/piagam/2.jpeg" onerror="this.src='https://images.unsplash.com/photo-1578269174936-2709b6aeb913?auto=format&fit=crop&w=500&q=80'" alt="Award 2" class="folder-card-item card-center w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <img src="assets/images/piagam/3.jpeg" onerror="this.src='https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80'" alt="Award 3" class="folder-card-item card-right w-28 h-20 object-cover rounded-xl border border-white/40 shadow-2xl" />
+          <div class="folder-glass-front relative z-10 w-full h-36 rounded-3xl bg-gradient-to-b from-white/[0.14] to-white/[0.05] backdrop-blur-md border border-white/25 p-5 flex items-end justify-between shadow-xl">
+            <div>
+              <span class="block text-3xl font-extrabold text-white leading-none">5</span>
+              <span class="text-sm text-slate-300 font-medium mt-1 block">Awards & Prestasi</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/70 group-hover:text-white transition"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. STICKY ZOOM "PORTFOLIO" TRANSITION BRIDGE (ZOOM KE ATAS SAAT SCROLL)
+       ===================================================================== -->
+  <section id="portfolioTransition" class="relative h-[135vh] bg-[#090B0E] text-white topo-dark transition-colors duration-500">
+    <div class="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4">
+      <span id="portfolioBridgeSub" class="font-mono text-xs uppercase tracking-[0.35em] text-blue-400 mb-3 transition-colors duration-500">
+        Explore Selected Works
+      </span>
+      <h2 id="giantPortfolioWord" class="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[9.5rem] font-extrabold tracking-tighter uppercase select-none leading-none will-change-transform">
+        PORTOFOLIO
+      </h2>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. PORTFOLIO, SCHOLAR & SERTIFIKAT SHOWCASE (DINAMIS + LOAD MORE)
+       ===================================================================== -->
+  <section id="portfolio" class="relative py-12 sm:py-16 bg-[#F3F4F6] text-slate-900 topo-light overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+      
+      <!-- 4-Column Filter Tab Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto mb-8">
+        <button onclick="switchTab('projects')" id="tab-projects" class="tab-btn active flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#1D63ED] text-white shadow-lg shadow-blue-600/25 transition-all">
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span>Web Projects</span>
+        </button>
+        <button onclick="switchTab('scholar')" id="tab-scholar" class="tab-btn flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-blue-300 shadow-sm transition-all">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Scholar / Jurnal</span>
+        </button>
+        <button onclick="switchTab('certificates')" id="tab-certificates" class="tab-btn flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-blue-300 shadow-sm transition-all">
+          <i data-lucide="badge-check" class="w-4 h-4"></i>
+          <span>Certificates</span>
+        </button>
+        <button onclick="switchTab('awards')" id="tab-awards" class="tab-btn flex items-center justify-center gap-2 py-3 sm:py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-blue-300 shadow-sm transition-all">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>Awards</span>
+        </button>
+      </div>
+
+      <!-- Status Counter & Toggle View Mode -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <p id="portfolioCounterText" class="font-mono text-xs text-slate-600">
+          Menampilkan 3 dari 5 item
+        </p>
+        <div class="flex items-center gap-2">
+          <button id="loadMoreBtn" onclick="loadMoreItems()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-blue-50 text-blue-600 border border-blue-200 font-bold text-xs shadow-sm transition">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>Tampilkan Lebih Banyak</span>
+          </button>
+          <button id="toggleGridBtn" onclick="toggleShowAllGrid()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span id="toggleGridLabel">Lihat Semua</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Container (Dynamic Carousel / Grid) -->
+      <div class="relative">
+        <button id="prevSlideBtn" onclick="slideCards(-1)" aria-label="Previous"
+                class="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#1D63ED] hover:bg-blue-700 text-white shadow-xl items-center justify-center transition">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <div id="portfolioCarousel" class="flex lg:justify-start gap-5 sm:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar scroll-smooth px-1 transition-all duration-300">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <button id="nextSlideBtn" onclick="slideCards(1)" aria-label="Next"
+                class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#1D63ED] hover:bg-blue-700 text-white shadow-xl items-center justify-center transition">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ===================================================================
+         RUNNING PHOTO GALLERY MARQUEE (FOTO KEGIATAN & PIAGAM SEBANYAK-BANYAKNYA)
+         =================================================================== -->
+    <div class="mt-20 space-y-5 overflow-hidden select-none">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-blue-600 font-semibold">Captured Moments & Achievements</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Galeri Kegiatan & Dokumentasi</h3>
+        </div>
+        <span class="hidden sm:inline-block font-mono text-xs text-slate-500">Arahkan kursor untuk menjeda</span>
+      </div>
+
+      <!-- Row 1: Running Left -->
+      <div class="w-full overflow-hidden py-2">
+        <div id="photoMarqueeRow1" class="photo-marquee-left flex items-center gap-5 w-max">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <!-- Row 2: Running Right -->
+      <div class="w-full overflow-hidden py-2">
+        <div id="photoMarqueeRow2" class="photo-marquee-right flex items-center gap-5 w-max">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. CONTACT & GUESTBOOK SECTION
+       ===================================================================== -->
+  <section id="contact" class="relative py-14 sm:py-20 bg-[#F3F4F6] text-slate-900 topo-light">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        
+        <!-- Left Column: Hubungi + Find Me -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Hubungi Form -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+            <h3 class="font-display text-2xl font-extrabold text-slate-900">Hubungi</h3>
+            <p class="text-slate-500 text-sm mt-1 mb-5">Ada yang mau didiskusikan terkait riset atau pembuatan website? Kirim pesan ya!</p>
+
+            <form id="contactForm" class="space-y-4">
+              <div>
+                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
+                  <i data-lucide="user" class="w-3.5 h-3.5 text-blue-600"></i> Nama Anda
+                </label>
+                <input type="text" required placeholder="Nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition" />
+              </div>
+              <div>
+                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
+                  <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-600"></i> Email Anda
+                </label>
+                <input type="email" required placeholder="riskyananta2910@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition" />
+              </div>
+              <div>
+                <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1.5">
+                  <i data-lucide="message-square" class="w-3.5 h-3.5 text-blue-600"></i> Pesan Anda
+                </label>
+                <textarea rows="3" required placeholder="Pesan Anda" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-[#1D63ED] hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Kirim Pesan
+              </button>
+            </form>
+            <p id="contactFeedback" class="hidden mt-3 text-xs text-emerald-600 font-semibold text-center">Pesan berhasil terkirim!</p>
+          </div>
+
+          <!-- Find Me Card -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+            <h3 class="font-display text-xl font-extrabold text-slate-900 mb-4">Find Me</h3>
+            <div class="space-y-2.5">
+              
+              <!-- Google Scholar -->
+              <a href="https://scholar.google.com/citations?user=V8lvQUUAAAAJ&hl=id" target="_blank" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-blue-50/70 border border-transparent hover:border-blue-200 transition group">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-[#4285F4] text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="font-bold text-sm text-slate-900">Google Scholar</p>
+                    <p class="text-xs text-slate-500">Artikel Jurnal Ilmiah Saya</p>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-blue-600"></i>
+              </a>
+
+              <!-- WhatsApp -->
+              <a href="https://wa.me/6282247470243" target="_blank" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 transition group">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-bold text-sm text-slate-900">WhatsApp</p>
+                    <p class="text-xs text-slate-500">0822-4747-0243</p>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600"></i>
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com/riskyananta29" target="_blank" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition group">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-bold text-sm text-slate-900">GitHub</p>
+                    <p class="text-xs text-slate-500">@riskyananta29</p>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-slate-900"></i>
+              </a>
+
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/riskyanantaaa.p?knvt=ZW5xYXVjNjBsdTR5" target="_blank" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-pink-50/60 border border-transparent hover:border-pink-200 transition group">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-bold text-sm text-slate-900">Instagram</p>
+                    <p class="text-xs text-slate-500">@riskyanantaaa.p</p>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-pink-600"></i>
+              </a>
+
+              <!-- Email -->
+              <a href="mailto:riskyananta2910@gmail.com" class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition group">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-slate-700 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="font-bold text-sm text-slate-900">Email</p>
+                    <p class="text-xs text-slate-500">riskyananta2910@gmail.com</p>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-slate-900"></i>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Guestbook -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+            <h3 class="font-display text-2xl font-extrabold text-slate-900 mb-5 flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-6 h-6 text-blue-600"></i> Tulis Komentar
+            </h3>
+
+            <form id="guestbookForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama</label>
+                <input type="text" id="guestName" required placeholder="Masukkan nama kamu" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Komentar</label>
+                <textarea id="guestComment" rows="3" required placeholder="Tulis komentar kamu di sini..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Foto Profil <span class="text-slate-400 font-normal">(optional)</span></label>
+                <label class="flex flex-col items-center justify-center w-full py-4 px-4 rounded-2xl border-2 border-dashed border-slate-200 hover:border-blue-400 bg-slate-50/70 cursor-pointer transition">
+                  <div class="flex items-center gap-2 text-sm font-semibold text-blue-600">
+                    <i data-lucide="image-plus" class="w-4 h-4"></i>
+                    <span id="fileLabelText">Choose Profile Photo</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400 mt-1">Max file size: 5MB</span>
+                  <input type="file" id="guestAvatar" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-[#1D63ED] hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Kirim Komentar
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+            <h3 class="font-display text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <i data-lucide="messages-square" class="w-5 h-5 text-blue-600"></i>
+              <span>Komentar <span id="commentCount" class="text-blue-600">(3)</span></span>
+            </h3>
+            <div id="commentsList" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-16 pt-6 border-t border-slate-200 text-center text-xs text-slate-500">
+        © 2026 Risky Ananta Pradana. All Rights Reserved.
+      </footer>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. DETAIL PREVIEW MODAL
+       ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white text-slate-900 max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl">
+      <div class="relative h-56 sm:h-64 bg-slate-100">
+        <img id="modalImg" src="" alt="Detail" class="w-full h-full object-contain bg-slate-900/5" />
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <span id="modalBadge" class="inline-block font-mono text-xs font-semibold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Project</span>
+        <h3 id="modalTitle" class="font-display text-2xl font-extrabold text-slate-900">Judul</h3>
+        <p id="modalDesc" class="text-slate-600 text-sm leading-relaxed">Deskripsi</p>
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        <div id="modalLinkWrap" class="pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Interactive Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
